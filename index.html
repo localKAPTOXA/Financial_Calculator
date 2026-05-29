@@ -1,0 +1,153 @@
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Финансовый калькулятор</title>
+    <link rel="stylesheet" href="./styles.css">
+  </head>
+  <body>
+    <main class="page-shell">
+      <section class="hero-panel">
+        <div class="hero-copy">
+          <h1>
+            <span>Финансовый калькулятор</span>
+            <span>С фиксированной точкой</span>
+          </h1>
+        </div>
+
+        <dl class="student-card">
+          <div>
+            <dt>ФИО студента</dt>
+            <dd data-student-full-name></dd>
+          </div>
+          <div>
+            <dt>Курс</dt>
+            <dd data-student-course></dd>
+          </div>
+          <div>
+            <dt>Группа</dt>
+            <dd data-student-group></dd>
+          </div>
+          <div>
+            <dt>Год</dt>
+            <dd data-student-year></dd>
+          </div>
+        </dl>
+      </section>
+
+      <section class="calculator-panel">
+        <form class="calculator-form" data-calculator-form>
+          <div class="inputs-grid">
+            <section class="expression-card">
+              <header class="group-title">Выражение</header>
+              <div class="expression-scroll">
+                <div class="expression-row">
+                  <div class="field-block">
+                    <label class="field-label" for="operand-1">Число 1</label>
+                    <input class="field-input" id="operand-1" data-operand type="text" inputmode="decimal" autocomplete="off" value="0" spellcheck="false">
+                  </div>
+
+                  <div class="field-block field-block--operator">
+                    <label class="field-label" for="operation-1">Операция 1</label>
+                    <select class="field-select" id="operation-1" data-operation>
+                      <option value="+">+</option>
+                      <option value="-">-</option>
+                      <option value="*">*</option>
+                      <option value="/">/</option>
+                    </select>
+                  </div>
+
+                  <div class="inline-mark" aria-hidden="true">(</div>
+
+                  <div class="field-block">
+                    <label class="field-label" for="operand-2">Число 2</label>
+                    <input class="field-input" id="operand-2" data-operand type="text" inputmode="decimal" autocomplete="off" value="0" spellcheck="false">
+                  </div>
+
+                  <div class="field-block field-block--operator">
+                    <label class="field-label" for="operation-2">Операция 2</label>
+                    <select class="field-select" id="operation-2" data-operation>
+                      <option value="+">+</option>
+                      <option value="-">-</option>
+                      <option value="*">*</option>
+                      <option value="/">/</option>
+                    </select>
+                  </div>
+
+                  <div class="field-block">
+                    <label class="field-label" for="operand-3">Число 3</label>
+                    <input class="field-input" id="operand-3" data-operand type="text" inputmode="decimal" autocomplete="off" value="0" spellcheck="false">
+                  </div>
+
+                  <div class="inline-mark" aria-hidden="true">)</div>
+
+                  <div class="field-block field-block--operator">
+                    <label class="field-label" for="operation-3">Операция 3</label>
+                    <select class="field-select" id="operation-3" data-operation>
+                      <option value="+">+</option>
+                      <option value="-">-</option>
+                      <option value="*">*</option>
+                      <option value="/">/</option>
+                    </select>
+                  </div>
+
+                  <div class="field-block">
+                    <label class="field-label" for="operand-4">Число 4</label>
+                    <input class="field-input" id="operand-4" data-operand type="text" inputmode="decimal" autocomplete="off" value="0" spellcheck="false">
+                  </div>
+                </div>
+              </div>
+            </section>
+          </div>
+
+          <p class="helper-text">
+            Вводите числа с точкой или запятой. Разделители разрядов пробелами допускаются только в корректном виде, например:
+            <span>1 234 567.89</span>
+          </p>
+
+          <div class="actions-row">
+            <button class="action-button" type="submit">Вычислить</button>
+            <button class="action-button action-button--secondary" type="reset">Сбросить</button>
+          </div>
+        </form>
+
+        <aside class="result-panel">
+          <div class="result-block">
+            <p class="result-label">Результат вычисления</p>
+            <output class="result-value" data-result-output>—</output>
+          </div>
+
+          <section class="rounding-block" aria-labelledby="rounding-title">
+            <p class="rounding-title" id="rounding-title">Выбор вида округления до целых</p>
+            <label class="radio-line">
+              <input type="radio" name="rounding" data-rounding value="mathematical" checked>
+              <span>Математическое</span>
+            </label>
+            <label class="radio-line">
+              <input type="radio" name="rounding" data-rounding value="bankers">
+              <span>Бухгалтерское</span>
+            </label>
+            <label class="radio-line">
+              <input type="radio" name="rounding" data-rounding value="truncate">
+              <span>Усечение</span>
+            </label>
+          </section>
+
+          <div class="result-block result-block--rounded">
+            <p class="result-label">Округлённый до целых результат</p>
+            <output class="result-value result-value--small" data-rounded-output>—</output>
+          </div>
+        </aside>
+      </section>
+
+      <section class="status-panel" data-status hidden>
+        <h2 data-status-title></h2>
+        <p data-status-text></p>
+      </section>
+    </main>
+
+    <script src="./calculator-core-browser.js"></script>
+    <script src="./app.js"></script>
+  </body>
+</html>
